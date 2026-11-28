@@ -1,0 +1,8 @@
+# crontab -e
+# hot update when version.txt asks for a newer build
+* * * * * SITE_ROOT=/www/wwwroot/wzm.example.com WZM_REPO=/opt/wzm WZM_LOG_TOKEN=change-me WZM_DEVICE_SECRET=change-me /bin/bash /opt/wzm/tools/auto_publish.sh
+# community: review mail, image and session cleanup
+*/5 * * * * php /www/wwwroot/wzm.example.com/app/cron.php
+# supporters and testers lists for the site and the panel
+23 * * * * SITE_ROOT=/www/wwwroot/wzm.example.com python3 /opt/wzm/server/jobs/fetch_sponsors.py
+*/10 * * * * SITE_ROOT=/www/wwwroot/wzm.example.com python3 /opt/wzm/server/jobs/fetch_testers.py

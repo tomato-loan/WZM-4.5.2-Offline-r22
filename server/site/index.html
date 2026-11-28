@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="WZM Offline 4.5.2">WZM 离线版 4.5.2</title>
+<meta name="description" content="《使命召唤：战区》手游离线版 4.5.2。本地开局，画质自定义，全部人物皮肤、枪皮已解锁。" data-en-content="Call of Duty: Warzone Mobile offline edition 4.5.2. Local matches, custom graphics, and every operator skin and weapon camo unlocked.">
+<meta name="theme-color" content="#121417">
+<link rel="icon" href="/assets/favicon.png?v=3">
+<link rel="preload" href="/assets/smiley.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Smiley";src:url(/assets/smiley.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#121417;--raise:#181B1F;--chip:#1E2226;--chip-hi:#262B30;--rule:#24282D;
+  --text:#ECEEF0;--dim:#9AA1A8;--mute:#6B7279;--y:#E9B949;--y-ink:#1b1606;
+  --display:"Smiley","PingFang SC","Microsoft YaHei",sans-serif;
+  --r:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p,dd,li{text-wrap:pretty}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* hero */
+.intro{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:start}
+.hero-shot{margin:64px 0 80px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;background:#0b0b0c;outline:none;-webkit-tap-highlight-color:transparent;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{box-shadow:0 0 0 2px var(--y)}
+.track.l{cursor:w-resize}.track.r{cursor:e-resize}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;aspect-ratio:2048/922}
+.slide img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.bars{display:flex;gap:8px;margin-top:16px}
+.bars button{flex:1;height:24px;border:0;background:none;cursor:pointer;padding:0;position:relative}
+.bars button::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--chip-hi);transition:background .2s}
+.bars button[aria-current="true"]::after{background:var(--y)}
+.bars button:hover::after{background:var(--mute)}
+.bars button[aria-current="true"]:hover::after{background:var(--y)}
+.ver{margin-top:8px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.title{display:flex;align-items:center;gap:24px}
+.title img{width:88px;height:88px;border-radius:50%;flex:none}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(52px,7.4vw,100px);line-height:1;letter-spacing:0;text-wrap:balance}
+h1 small{display:block;font-size:.36em;color:var(--dim);margin-top:12px;white-space:normal}
+.pitch{font-size:18px;line-height:1.8;color:var(--text);max-width:30em}
+.dl{display:inline-block;min-width:208px;text-align:center;margin-top:32px;padding:16px 40px;border-radius:var(--r);background:var(--y);color:var(--y-ink);font-size:17px;font-weight:600;text-decoration:none}
+.dl:hover{filter:brightness(1.08)}
+.dl:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.cm{display:flex;align-items:center;justify-content:center;gap:6px;min-width:208px;width:max-content;margin-top:12px;padding:12px 20px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule);color:var(--text);font-size:15px;font-weight:500;text-decoration:none;transition:box-shadow .15s,background .15s,opacity .16s cubic-bezier(.2,0,0,1)}
+.cm:hover{box-shadow:inset 0 0 0 1px var(--dim);background:var(--raise)}
+.cm:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.cm svg{width:16px;height:16px;flex:none;color:var(--dim);transition:transform .2s cubic-bezier(.2,0,0,1)}
+.cm:hover svg{transform:translateX(2px)}
+.size{margin-top:16px;font-size:14px;color:var(--dim)}
+
+/* sections */
+.part{display:grid;grid-template-columns:220px 1fr;gap:48px;padding:80px 0;border-top:1px solid var(--rule)}
+h2{font-family:var(--display);font-weight:400;font-size:40px;line-height:1.1}
+.body{min-width:0;max-width:680px}
+.body > p{color:var(--text)}
+
+/* match: laid out like the panel */
+.shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--rule)}
+.rows{display:grid;grid-template-columns:auto 1fr;column-gap:32px}
+.rows dt{color:var(--dim);padding:12px 0;font-size:14px;line-height:36px;white-space:nowrap}
+.rows dd{padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rows dt,.rows dd{border-bottom:1px solid var(--rule)}
+.rows dt:last-of-type,.rows dd:last-of-type{border-bottom:0}
+.c{display:inline-block;padding:0 16px;height:36px;line-height:36px;border-radius:var(--r);background:var(--chip);font-size:14px;color:var(--text);transition:background .15s,color .15s}
+.c.on{background:var(--y);color:var(--y-ink);font-weight:600}
+.c:hover{background:var(--chip-hi)}
+.c.on:hover{background:var(--y)}
+.rows .t{font-size:16px;color:var(--text);line-height:1.7;padding:6px 0}
+.note{margin-top:24px;font-size:14px;color:var(--dim)}
+
+/* graphics */
+.names{margin-top:24px;columns:3;column-gap:32px;list-style:none}
+.names li{padding:8px 0;border-bottom:1px solid var(--rule);break-inside:avoid;font-size:16px}
+.pair{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pair h3{font-size:17px;font-weight:600}
+.pair p{color:var(--dim);font-size:14px;margin-top:4px}
+
+/* unlocks */
+.big{text-wrap:balance;font-size:clamp(22px,2.6vw,28px);font-weight:600;line-height:1.5}
+.big + p{margin-top:24px;color:var(--dim)}
+
+/* before you start */
+.faq{display:grid;grid-template-columns:9em 1fr;column-gap:32px}
+.faq dt{font-size:14px;line-height:27px;color:var(--dim);padding:16px 0;border-top:1px solid var(--rule)}
+.faq dd{color:var(--text);padding:16px 0;border-top:1px solid var(--rule)}
+.faq dt:first-of-type,.faq dd:first-of-type{border-top:0;padding-top:0}
+
+/* authors */
+.who{display:grid;grid-template-columns:72px 1fr;gap:24px;align-items:start}
+.who + .who{margin-top:48px}
+.who img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.who h3{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.2}
+.who h3 span:last-child{font-family:inherit;font-size:14px;color:var(--mute);margin-left:12px}
+.who p{color:var(--text);margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:14px}
+.links a,.links button{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--text);font:inherit;cursor:pointer;text-decoration:none;border-bottom:1px solid var(--mute);padding-bottom:2px}
+.links a:hover,.links button:hover{border-color:var(--y)}
+.links img{width:16px;height:16px}
+
+/* testers and supporters: same list style */
+.sp-grid{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.sp-grid[hidden],.part[hidden]{display:none}
+.sp-grid li{min-width:0}
+.sp-grid a{display:flex;align-items:center;gap:12px;height:64px;padding:0 16px 0 10px;border-radius:var(--r);background:var(--chip);color:var(--text);font-size:14px;text-decoration:none;transition:background .15s,color .15s}
+.sp-grid a:hover{background:var(--chip-hi);color:var(--text)}
+.sp-grid a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.sp-grid img{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover;background:var(--chip-hi)}
+.sp-grid span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.js .sp-grid{opacity:0;transition:opacity .25s cubic-bezier(.2,0,0,1)}
+.js .sp-grid.on{opacity:1}
+.sp-go{margin-top:24px}
+
+.rows.src{margin-top:24px}
+.c.ghost{background:none;box-shadow:inset 0 0 0 1px var(--rule);color:var(--text)}
+.c.ghost:hover{background:none;box-shadow:inset 0 0 0 1px var(--dim)}
+.c.ghost:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.rows.src a.c{text-decoration:none;font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{border-top:1px solid var(--rule);padding:40px 0 64px;font-size:14px;color:var(--mute)}
+footer p{max-width:44em}
+
+/* motion: hero only, once */
+.js .intro > div,.js .hero-shot{opacity:0;transform:translateY(12px);transition:opacity .25s cubic-bezier(.2,0,0,1),transform .4s cubic-bezier(.05,.7,.1,1)}
+.js .intro > div:last-child{transition-delay:.05s}
+.js .hero-shot{transition-delay:.1s}
+.ready .intro > div,.ready .hero-shot{opacity:1;transform:none}
+.js .part{opacity:0;transform:translateY(12px);transition:opacity .25s cubic-bezier(.2,0,0,1),transform .4s cubic-bezier(.05,.7,.1,1)}
+.js .part.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js *{transition:none!important;transform:none!important}.js .part,.js .intro>div,.js .hero-shot{opacity:1}}
+
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);background:var(--y);color:var(--y-ink);padding:8px 16px;border-radius:var(--r);font-size:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* download dialog */
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,10,.72);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.sheet[hidden]{display:none}
+.sheet.open{opacity:1;visibility:visible}
+.sheet-box{position:relative;width:100%;max-width:420px;background:var(--raise);border:1px solid var(--rule);border-radius:12px;padding:28px 24px 24px;transform:translateY(16px);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.sheet.open .sheet-box{transform:none}
+.sheet h2{font-size:32px}
+.sheet .sub{margin-top:8px;font-size:14px;color:var(--dim)}
+.pans{list-style:none;margin-top:20px;display:grid;gap:8px}
+.pans a{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px;border-radius:var(--r);background:var(--chip);color:var(--text);font-size:16px;text-decoration:none;transition:background .15s,color .15s}
+.pans a::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.6}
+.pans a:hover,.pans a:focus-visible{background:var(--y);color:var(--y-ink);font-weight:600;outline:none}
+.x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:var(--r);background:none;cursor:pointer}
+.x::before,.x::after{content:"";position:absolute;left:10px;right:10px;top:17px;height:2px;border-radius:1px;background:var(--dim);transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+.x:hover{background:var(--chip)}
+.x:focus-visible{outline:2px solid var(--y)}
+@media (max-width:560px){.sheet{align-items:flex-end;padding:0}.sheet-box{max-width:none;border-radius:12px 12px 0 0;border-bottom:0;padding-bottom:calc(24px + env(safe-area-inset-bottom));transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet-box{transition:none}}
+
+/* language switch: same look as the panel option chips */
+.lang-row{display:flex;align-items:center;padding-top:56px;margin-bottom:40px}
+.lang{display:inline-flex;gap:4px;padding:4px;border-radius:calc(var(--r) + 4px);background:var(--raise);border:1px solid var(--rule)}
+.lang button{height:36px;padding:0 18px;border:0;border-radius:var(--r);background:none;color:var(--dim);font:inherit;font-size:15px;cursor:pointer;transition:background .15s,color .15s}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed="true"]{background:var(--y);color:var(--y-ink);font-weight:600}
+.lang button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+/* text fades out on language change, back in after */
+.title,.pitch,.size,.ver,.part>h2,.part>.body,footer p{transition:opacity .16s cubic-bezier(.2,0,0,1)}
+.dl{transition:filter .15s,opacity .16s cubic-bezier(.2,0,0,1)}
+.lang-out .title,.lang-out .pitch,.lang-out .dl,.lang-out .cm,.lang-out .size,.lang-out .ver,.lang-out .part>h2,.lang-out .part>.body,.lang-out footer p{opacity:0}
+
+/* long English subtitle: shrink a bit in two columns to keep one line */
+@media (min-width:861px){html[lang="en"] h1 small{font-size:.3em}}
+
+@media (max-width:860px){
+  .intro{grid-template-columns:1fr;gap:24px}
+  .hero-shot{margin:48px 0 64px}
+  .part{grid-template-columns:1fr;gap:24px;padding:64px 0}
+  h2{font-size:32px}
+  .names{columns:2}
+  .sp-grid{margin-top:24px}
+  .pair{grid-template-columns:1fr;gap:24px}
+  .lang-row{padding-top:40px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .title{gap:16px}
+  .title img{width:64px;height:64px}
+  .rows{grid-template-columns:1fr}
+  .rows dt{border-bottom:0;padding-bottom:0;line-height:1.6}
+  .faq{grid-template-columns:1fr}
+  .sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp-grid a{gap:10px;padding:0 12px 0 10px}
+  .faq dt{padding-bottom:0;line-height:1.6}
+  .faq dd{border-top:0;padding-top:4px}
+  .faq dt:first-of-type{padding-top:0}
+  .pitch{font-size:17px}
+  .hero-shot{margin:40px -20px 56px}
+  .part{padding:56px 0}
+  .track{border-radius:0}
+  .bars{padding:0 20px}
+  .bars{gap:6px;margin-top:8px}
+  h1{font-size:calc((100vw - 136px) / 5.9);white-space:nowrap}
+  h1 small{font-size:max(17px,.36em)}
+  .dl{display:block;width:100%;text-align:center}
+  .cm{width:100%;justify-content:center}
+  .lang-row{padding-top:24px;margin-bottom:32px}
+  .lang{flex:1}
+  .lang button{flex:1}
+}
+</style>
+</head>
+<body>
+<script>
+// language: ?lang=en / #en in the URL first, then the last pick, then the system language
+(function(){var d=document.documentElement,l,m=/[?&]lang=(en|zh)\b/i.exec(location.search)||/^#(en|zh)$/i.exec(location.hash);d.className='js';if(m)l=m[1].toLowerCase();else{try{l=localStorage.getItem('wzm_lang')}catch(e){}if(l!=='en'&&l!=='zh')l=/^zh/i.test(navigator.language||'zh')?'zh':'en'}d.lang=l==='en'?'en':'zh-CN'})();
+</script>
+
+
+<div class="wrap">
+  <div class="lang-row"><div class="lang" role="group" aria-label="语言" data-en-aria-label="Language"><button type="button" lang="zh-CN" data-lang="zh" aria-pressed="true">中文</button><button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button></div></div>
+  <div class="intro">
+    <div>
+      <div class="title"><img src="/assets/logo.jpg?v=3" alt="" width="88" height="88"><h1><span data-en="WZM Offline">WZM 离线版</span><small data-en="Call of Duty: Warzone Mobile 4.5.2">使命召唤：战区手游 4.5.2</small></h1></div>
+    </div>
+    <div>
+      <p class="pitch" data-en="Since the official servers closed, use this build to keep playing Call of Duty: Warzone Mobile offline. Local matches, custom graphics, and every operator skin and weapon camo unlocked.">自官服关闭之后，使用此版本继续离线体验《使命召唤：战区》手游。本地开局，画质自定义，全部人物皮肤、枪皮已解锁。</p>
+      <a class="dl" id="dl" href="https://pan.quark.cn/s/4bd7448806db" target="_blank" rel="noopener" data-en="Download">下载</a>
+      <a class="cm" href="/community/"><span data-en="WZM Community">WZM 社区</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+      <p class="size" data-en="Occasional black screen: wait about a minute on the black screen, then reopen the game. Most of the time it recovers on its own.">偶尔黑屏：在黑屏页面等一分钟左右再重进，多数能自己恢复。</p>
+      <p class="ver"><span data-en="Script version">脚本版本</span> <span id="ver">r22 2523</span></p>
+    </div>
+  </div>
+  <div class="hero-shot">
+    <div class="track" id="track" tabindex="0" aria-label="游戏截图，左右切换" data-en-aria-label="Game screenshots, use left and right to switch"><figure class="slide"><img src="/assets/s1.webp?v=3" srcset="/assets/s1-960.webp?v=3 960w, /assets/s1.webp?v=3 2048w" sizes="(max-width:1168px) calc(100vw - 40px), 1072px" alt="第一人称对局" data-en-alt="First-person match" width="2048" height="922" decoding="async" fetchpriority="high"></figure><figure class="slide"><img src="/assets/s2.webp?v=3" srcset="/assets/s2-960.webp?v=3 960w, /assets/s2.webp?v=3 2048w" sizes="(max-width:1168px) calc(100vw - 40px), 1072px" alt="面板里的对局设置（中文与英文）" data-en-alt="Match settings in the panel, Chinese and English" width="2048" height="922" decoding="async" loading="lazy"></figure><figure class="slide"><img src="/assets/s3.webp?v=3" srcset="/assets/s3-960.webp?v=3 960w, /assets/s3.webp?v=3 2048w" sizes="(max-width:1168px) calc(100vw - 40px), 1072px" alt="面板里的画面设置（中文与英文）" data-en-alt="Graphics settings in the panel, Chinese and English" width="2048" height="922" decoding="async" loading="lazy"></figure><figure class="slide"><img src="/assets/s4.webp?v=3" srcset="/assets/s4-960.webp?v=3 960w, /assets/s4.webp?v=3 2048w" sizes="(max-width:1168px) calc(100vw - 40px), 1072px" alt="面板里的关于页（中文与英文）" data-en-alt="About page in the panel, Chinese and English" width="2048" height="922" decoding="async" loading="lazy"></figure></div>
+    <div class="bars" id="bars"><button type="button" aria-label="第 1 张" data-en-aria-label="Screenshot 1" aria-current="true"></button><button type="button" aria-label="第 2 张" data-en-aria-label="Screenshot 2"></button><button type="button" aria-label="第 3 张" data-en-aria-label="Screenshot 3"></button><button type="button" aria-label="第 4 张" data-en-aria-label="Screenshot 4"></button></div>
+  </div>
+
+  <section class="part">
+    <h2 data-en="Matches">对局</h2>
+    <div class="body">
+      <dl class="rows">
+        <dt data-en="Map">地图</dt>
+        <dd><span class="c on" data-en="Nuketown">核弹小镇</span><span class="c" data-en="Crash">坠机之地</span><span class="c" data-en="Verdansk">弗尔丹斯克</span><span class="c" data-en="Hardhat">工地</span><span class="c" data-en="Slaughterhouse">屠宰场</span><span class="c" data-en="Downtown">市中心</span><span class="c" data-en="Rebirth Island">重生岛</span></dd>
+        <dt data-en="Mode">模式</dt>
+        <dd><span class="c on" data-en="Team Deathmatch">团队死斗</span><span class="c" data-en="Domination">占领</span><span class="c" data-en="Hardpoint">据点争夺</span><span class="c" data-en="Kill Confirmed">确认击杀</span><span class="c" data-en="Frontline">前线</span></dd>
+        <dt data-en="Bot difficulty">人机难度</dt>
+        <dd><span class="c" data-en="Recruit">新兵</span><span class="c on" data-en="Regular">普通</span><span class="c" data-en="Hardened">老兵</span><span class="c" data-en="Veteran">精英</span></dd>
+        <dt data-en="Bot count">人机数量</dt>
+        <dd><span class="t" data-en="0 to 6 per side, 8 in total at most. Set both sides to 0 and you have the map to yourself.">敌我各 0 到 6 个，加起来最多 8 个。两边都设 0，就是一个人逛地图。</span></dd>
+        <dt data-en="Camera">视角</dt>
+        <dd><span class="c on" data-en="First person">第一人称</span><span class="c" data-en="Third person">第三人称</span></dd>
+        <dt data-en="Spawn loadout">出生配装</dt>
+        <dd><span class="c on">1</span><span class="c">2</span><span class="c">3</span><span class="c">4</span><span class="c">5</span></dd>
+      </dl>
+      <p class="note" data-en="Nuketown and Crash are the most stable. Verdansk is a big map and loads slowly. Team Deathmatch has had the most testing, other modes may have problems.">核弹小镇和坠机之地最稳定，弗尔丹斯克地图大，加载慢。团队死斗测试最多，其他模式可能有问题。</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2 data-en="Graphics">画面</h2>
+    <div class="body">
+      <p data-en="Each of these can be set on its own. Turn Graphics Override off and the game goes back to its own settings.">下面这些都能单独调，关掉画面接管就回到游戏自己的设置。</p>
+      <ul class="names">
+        <li data-en="Resolution">分辨率</li><li data-en="Dynamic resolution">动态分辨率</li><li data-en="Render preset">渲染预设</li><li data-en="Frame rate cap">帧率上限</li><li data-en="Anti-aliasing">抗锯齿</li><li data-en="SMAA quality">SMAA 质量</li><li data-en="Temporal mode">时间性模式</li><li data-en="Upscaler / sharpener">超分 / 锐化</li><li data-en="CAS strength">CAS 锐化强度</li><li data-en="Texture quality">纹理质量</li><li data-en="Detail level">细节等级</li><li data-en="Texture filtering">纹理过滤</li><li data-en="Reflections">反射</li><li data-en="Shadow cascades">阴影级联</li><li data-en="Ambient occlusion / GI">环境光遮蔽 / 全局光照</li><li data-en="Motion blur">动态模糊</li><li data-en="Colour-blind filter">色盲滤镜</li>
+      </ul>
+      <div class="pair">
+        <div><h3 data-en="FPS counter">帧率显示</h3><p data-en="Shows the live frame rate in the top left corner.">在屏幕左上角显示实时帧率。</p></div>
+        <div><h3 data-en="High refresh rate">高刷新率</h3><p data-en="Switches the screen to its highest refresh rate. Use it with the frame rate cap set to Uncapped.">让屏幕切到最高刷新率，配合帧率上限选「不限」。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2 data-en="Unlocks">解锁</h2>
+    <div class="body">
+      <p class="big" data-en="Weapons, operators, skins and camos. All of it is yours once you reach the lobby.">枪械、干员、皮肤、迷彩，进大厅就全是你的。</p>
+      <p data-en="Change loadouts in the game's own Gear Up.">配装在游戏自带的 Gear Up 里改。</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2 data-en="Before you play">使用前</h2>
+    <div class="body">
+      <dl class="faq">
+        <dt data-en="Install">安装</dt><dd data-en="Install the APK and open the game. It downloads a data pack of about 11 GB, which takes up about 13.5 GB once unpacked. The first launch builds caches and takes 1 to 5 minutes. Do not exit while it loads.">安装 APK 后进入游戏，下载数据包约 11 GB，解压完成共占用约 13.5 GB。第一次启动要建缓存，需要 1 到 5 分钟，中途不要退出。</dd>
+        <dt data-en="Booster / VPN">加速器/VPN</dt><dd data-en="If you need one, turn it off before entering the lobby and turn it back on once you are in a match.">如需开启，进大厅前先关掉，进了对局再开。</dd>
+        <dt data-en="After a match or loadout change">打完一局/更改配装</dt><dd data-en="The Play button turns into Restart game. Reopen the game, then start the next match.">开始按钮会变成重启游戏，重新打开游戏再开下一局。</dd>
+        <dt data-en="Freezes or crashes">卡住或闪退</dt><dd data-en="Reopen the game and try a few times. Logs upload automatically.">重新打开试几次，日志会自动上传。</dd>
+        <dt data-en="Updates">更新</dt><dd data-en="New scripts download in the background and apply when you restart the game.">新脚本在后台下载，重启游戏生效。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="part" id="source">
+    <h2 data-en="Source">源码</h2>
+    <div class="body">
+      <p data-en="The r22 in-game script, native panel, launcher, packing and hot update tools, community backend and website files are on GitHub, with a guide for deploying to a cloud server. The game APK, signing files, keys and player logs are not in the repo.">r22 的游戏内脚本、原生面板、启动器、打包和热更新工具、社区后端和官网文件都放在 GitHub 上了，附云服务器部署教程。游戏安装包、签名文件、密钥和玩家日志不在仓库里。</p>
+      <dl class="rows src">
+        <dt data-en="Repo">仓库</dt><dd><a class="c ghost" href="https://github.com/tomato-loan/WZM-4.5.2-Offline-r22" target="_blank" rel="noopener">tomato-loan/WZM-4.5.2-Offline-r22</a></dd>
+        <dt data-en="Contents">内容</dt><dd><span class="t" data-en="agent/ is the script split by module, native-ui/ the panel, launcher/ the start page. tools/ merges, packs and publishes, server/ is the API and the website.">agent 是按模块拆开的脚本，native-ui 是面板，launcher 是启动页，tools 管合包、打包和发版，server 是接口和官网。</span></dd>
+        <dt data-en="Older">旧版</dt><dd><a class="c ghost" href="https://github.com/tomato-loan/WZM-4.5.2-Offline-r21" target="_blank" rel="noopener">tomato-loan/WZM-4.5.2-Offline-r21</a></dd>
+        <dt data-en="Notes">说明</dt><dd><span class="t" data-en="Based on the r19 source by Pixel Gamer 4k. Reverse engineering was done with help from Claude Opus 5.5.">基于 Pixel Gamer 4k 的 r19 源码改版，逆向分析用 Claude Opus 5.5 辅助。</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="part" id="testers" hidden>
+    <h2 data-en="Testers">测试人员</h2>
+    <div class="body">
+      <p data-en="For r22 we picked testers at random across Snapdragon, Dimensity and Kirin phones. They upload logs from the test builds.">本次 r22 随机抽取骁龙、天玑、麒麟不同机型的小伙伴进行测试噢，使用构建测试包进行日志上传</p>
+      <ul class="sp-grid" id="ts-grid"></ul>
+    </div>
+  </section>
+
+  <section class="part" id="sponsors">
+    <h2 data-en="Supporters">赞助</h2>
+    <div class="body">
+      <p data-en="Thanks to everyone who charges me on Bilibili. The list updates automatically every hour.">感谢在 B 站给俺充电的小伙伴，名单每小时自动更新。</p>
+      <ul class="sp-grid" id="sp-grid" hidden></ul>
+      <p class="note" id="sp-empty" data-en="No one on the list yet." hidden>名单还是空的。</p>
+      <div class="links sp-go"><a href="https://space.bilibili.com/3546919997541068" target="_blank" rel="noopener"><img src="/about/icons/bilibili.png" alt=""><span data-en="Support on Bilibili">去 B 站充电</span></a></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2 data-en="Credits">作者</h2>
+    <div class="body">
+      <div class="who">
+        <img src="/assets/a-4k.webp" alt="" width="72" height="72" loading="lazy">
+        <div>
+          <h3>Pixel Gamer 4k<span data-en="Original author">原作者</span></h3>
+          <p data-en="Original author of the 4.5.2 offline build. The reverse engineering, offline launch and local matches all come from his work.">4.5.2 离线版的原作者。本体逆向、离线启动、本地开房等都出自他的工作。</p>
+          <div class="links"><a href="https://x.com/4k_isn" target="_blank" rel="noopener"><img src="/about/icons/x.png" alt="">@4k_isn</a></div>
+        </div>
+      </div>
+      <div class="who">
+        <img src="/assets/a-tomato.webp" alt="" width="72" height="72" loading="lazy">
+        <div>
+          <h3><span data-en="Tomato (番茄酱诶)">番茄酱诶</span><span data-en="Chinese edition">中文改版</span></h3>
+          <p data-en="Maintains this Chinese edition: hot updates, experimental features, crash recovery and the Chinese translation.">维护这个中文改版，负责热更新、实验性功能、崩溃恢复和汉化。</p>
+          <div class="links">
+            <button type="button" data-copy="3758208070"><img src="/about/icons/qq.png" alt="">3758208070</button>
+            <a href="https://b23.tv/s2fNWzc" target="_blank" rel="noopener"><img src="/about/icons/bilibili.png" alt="">Bilibili</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="qqgroup">
+    <h2 data-en="QQ group">QQ 群</h2>
+    <div class="body">
+      <div class="who">
+        <img src="/assets/logo.jpg?v=3" alt="" width="72" height="72" loading="lazy">
+        <div>
+          <h3><span data-en="WZM Offline group">WZM 离线版交流群</span><span>1135093006</span></h3>
+          <p data-en="Ask questions, report bugs and hear about new versions first.">提问、反馈问题、第一时间知道新版本。</p>
+          <div class="links">
+            <button type="button" data-copy="1135093006"><img src="/about/icons/qq.png" alt=""><span data-en="Copy group number">复制群号</span></button>
+            <a href="https://qm.qq.com/q/hPdS5cKQMw" target="_blank" rel="noopener"><img src="/about/icons/qq.png" alt=""><span data-en="Join group">加入群聊</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap"><p data-en="Free to share, not for resale. Call of Duty is owned by Activision. This project is not affiliated with Activision and is shared for learning only.">免费分享，禁止倒卖。《使命召唤》版权归 Activision 所有，本项目与官方无关，仅分享学习作用。</p></div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
+  <div class="sheet-box">
+    <button type="button" class="x" id="sheet-x" aria-label="关闭" data-en-aria-label="Close"></button>
+    <h2 id="sheet-t" data-en="Choose a download source">选择下载渠道</h2>
+    <p class="sub" data-en="Meow meow meow~">喵喵喵~</p>
+    <ul class="pans" id="pans"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('ready')})});
+  var parts=document.querySelectorAll('.part');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    parts.forEach(function(p){io.observe(p)});
+  }else{parts.forEach(function(p){p.classList.add('in')})}
+  setTimeout(function(){parts.forEach(function(p){p.classList.add('in')})},2500);
+
+
+  // screenshots: tap left half for previous, right half for next, swipe works too
+  var tr=document.getElementById('track'),bars=[].slice.call(document.querySelectorAll('#bars button')),n=bars.length,cur=0,raf=0;
+  function go(i){i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})}
+  function mark(){raf=0;var i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){bars[cur].removeAttribute('aria-current');cur=i;bars[cur].setAttribute('aria-current','true')}}
+  tr.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(mark)},{passive:true});
+  tr.addEventListener('click',function(e){var b=tr.getBoundingClientRect();go(cur+(e.clientX-b.left<b.width/2?-1:1))});
+  tr.addEventListener('mousemove',function(e){var b=tr.getBoundingClientRect(),l=e.clientX-b.left<b.width/2;tr.classList.toggle('l',l);tr.classList.toggle('r',!l)});
+  tr.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}});
+  bars.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+  addEventListener('resize',function(){tr.scrollLeft=cur*tr.clientWidth});
+  addEventListener('load',function(){setTimeout(function(){tr.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'})},300)});
+
+
+  // zh/en switch: Chinese stays in the page, English sits in data-en and data-en-<attr>
+  var ATTRS=['alt','aria-label','content'],MSG={zh:{copied:'QQ 号已复制',group:'群号已复制'},en:{copied:'QQ number copied',group:'Group number copied'}};
+  var PAN={'夸克网盘':'Quark Drive','123云盘':'123pan','百度网盘':'Baidu Netdisk','阿里云盘':'Aliyun Drive','蓝奏云':'Lanzou Cloud','天翼云盘':'Tianyi Cloud','迅雷网盘':'Xunlei Drive','小飞机网盘':'Feiji Drive'};
+  var lang=root.lang==='en'?'en':'zh',btns=[].slice.call(document.querySelectorAll('.lang button')),lt=0;
+  function press(){btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===lang?'true':'false')})}
+  function apply(){
+    root.lang=lang==='en'?'en':'zh-CN';
+    [].forEach.call(document.querySelectorAll('[data-en],[data-en-alt],[data-en-aria-label],[data-en-content]'),function(el){
+      var z=el._zh;
+      if(!z){z=el._zh={};if(el.hasAttribute('data-en'))z.text=el.textContent;ATTRS.forEach(function(a){if(el.hasAttribute('data-en-'+a))z[a]=el.getAttribute(a)})}
+      if('text' in z)el.textContent=lang==='en'?el.getAttribute('data-en'):z.text;
+      ATTRS.forEach(function(a){if(a in z)el.setAttribute(a,lang==='en'?el.getAttribute('data-en-'+a):z[a])});
+    });
+    press();
+  }
+  function setLang(l){
+    if(l===lang)return;
+    lang=l;press();
+    try{localStorage.setItem('wzm_lang',l)}catch(e){}
+    // after a manual pick drop the lang param from the URL, so a refresh doesn't undo it
+    var q=location.search.replace(/([?&])lang=(en|zh)\b&?/i,'$1').replace(/[?&]$/,''),h=/^#(en|zh)$/i.test(location.hash)?'':location.hash;
+    if(history.replaceState&&q+h!==location.search+location.hash)history.replaceState(null,'',location.pathname+q+h);
+    clearTimeout(lt);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){apply();return}
+    root.classList.add('lang-out');
+    lt=setTimeout(function(){apply();root.classList.remove('lang-out')},160);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))})});
+  addEventListener('hashchange',function(){var m=/^#(en|zh)$/i.exec(location.hash);if(m)setLang(m[1].toLowerCase())});
+  if(lang==='en')apply();else press();
+
+  // display version from version.txt, build from the prod hot update, no manual edits after a release
+  Promise.all([
+    fetch('/version.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''}),
+    fetch('/hot/manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+  ]).then(function(a){
+    var d=(a[0].match(/显示版本\s*=\s*(\S+)/)||[])[1],b=a[1]&&a[1].build?String(a[1].build):(a[0].match(/脚本版本\s*=\s*(\S+)/)||[])[1];
+    if(d&&b)document.getElementById('ver').textContent=d+' '+b;
+  });
+  // download link follows pack.txt: "官网下载地址" first, then "下载地址"
+  fetch('/pack.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    var u=(t.match(/^官网下载地址\s*=\s*(https:\/\/\S+)/m)||t.match(/^下载地址\s*=\s*(https:\/\/\S+)/m)||[])[1];
+    if(u)document.getElementById('dl').href=u;
+  }).catch(function(){});
+  // list: Bilibili avatar and name, links to the profile. Names are user-chosen, textContent only
+  function people(grid,list,dir){
+    var noface=dir+'noface.jpg',ok=new RegExp('^'+dir.replace(/\//g,'\\/')+'[\\w.?=-]+$');
+    list.forEach(function(p){
+      var li=document.createElement('li'),k=document.createElement('a'),im=document.createElement('img'),nm=document.createElement('span'),name=String(p.name||p.mid);
+      k.href='https://space.bilibili.com/'+p.mid;k.target='_blank';k.rel='noopener';k.title=name;
+      im.alt=name;im.width=44;im.height=44;im.loading='lazy';im.decoding='async';
+      // no avatar or it failed: default avatar, else a gray circle
+      im.src=typeof p.face==='string'&&ok.test(p.face)?p.face:noface;
+      im.addEventListener('error',function(){if(/noface/.test(im.src)){im.alt='';im.removeAttribute('src')}else im.src=noface});
+      nm.textContent=name;
+      k.appendChild(im);k.appendChild(nm);li.appendChild(k);grid.appendChild(li);
+    });
+    requestAnimationFrame(function(){requestAnimationFrame(function(){grid.classList.add('on')})});
+  }
+  function roster(url){
+    return fetch(url,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      var a=d&&d.list instanceof Array?d.list:(d instanceof Array?d:[]);
+      return a.filter(function(p){return p&&/^\d{1,17}$/.test(String(p.mid))});
+    });
+  }
+  // testers: testers.json is built from testers.txt on the server, file order; hidden when empty
+  roster('/testers.json').then(function(a){
+    if(!a.length)return;
+    document.getElementById('testers').hidden=false;
+    people(document.getElementById('ts-grid'),a,'/assets/testers/');
+  }).catch(function(){});
+  // supporters: sponsors.json refreshes hourly from the Bilibili charge list, more months first, ties by most recent month
+  var sg=document.getElementById('sp-grid'),se=document.getElementById('sp-empty');
+  roster('/sponsors.json').then(function(a){
+    a.sort(function(x,y){return ((+y.months||0)-(+x.months||0))||String(y.last_seen||'').localeCompare(String(x.last_seen||''))});
+    if(!a.length){se.hidden=false;return}
+    sg.hidden=false;
+    people(sg,a,'/assets/sponsors/');
+  }).catch(function(){se.hidden=false});
+  // download button: dialog if download.txt has drives, otherwise open the link directly
+  var dl=document.getElementById('dl'),sheet=document.getElementById('sheet'),pans=document.getElementById('pans'),list=[],st;
+  function openSheet(){clearTimeout(st);sheet.hidden=false;requestAnimationFrame(function(){sheet.classList.add('open');var a=pans.querySelector('a');if(a)a.focus()})}
+  function closeSheet(){sheet.classList.remove('open');st=setTimeout(function(){sheet.hidden=true},250);dl.focus()}
+  fetch('/download.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    t.split(/\r?\n/).forEach(function(l){
+      l=l.trim();if(!l||l[0]==='#')return;
+      var i=l.search(/[=＝]/);if(i<1)return;
+      var name=l.slice(0,i).trim(),url=l.slice(i+1).trim();
+      if(name&&/^https?:\/\/\S+$/.test(url))list.push({name:name,url:url});
+    });
+    list.forEach(function(p){var li=document.createElement('li'),a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent=p.name;if(PAN[p.name])a.setAttribute('data-en',PAN[p.name]);a.addEventListener('click',function(){setTimeout(closeSheet,100)});li.appendChild(a);pans.appendChild(li)});
+    if(lang==='en')apply();
+  }).catch(function(){});
+  dl.addEventListener('click',function(e){if(list.length){e.preventDefault();openSheet()}});
+  document.getElementById('sheet-x').addEventListener('click',closeSheet);
+  sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
+  var toast=document.getElementById('toast'),tt;
+  function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1600)}
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-copy');
+      var k=b.closest('#qqgroup')?'group':'copied';
+      if(navigator.clipboard){navigator.clipboard.writeText(v).then(function(){show(MSG[lang][k])},function(){show('QQ '+v)})}else{show('QQ '+v)}
+    });
+  });
+})();
+</script>
+</body>
+</html>

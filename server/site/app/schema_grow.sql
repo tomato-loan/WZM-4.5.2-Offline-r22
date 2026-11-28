@@ -1,0 +1,70 @@
+-- r22 levels, points, check-in and stickers. Run once after schema.sql.
+SET NAMES utf8mb4;
+
+ALTER TABLE users
+  ADD COLUMN exp INT UNSIGNED NOT NULL DEFAULT 0,
+  ADD COLUMN lv TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  ADD COLUMN points INT UNSIGNED NOT NULL DEFAULT 0,
+  ADD COLUMN sign_day INT UNSIGNED NOT NULL DEFAULT 0,
+  ADD COLUMN sign_streak SMALLINT UNSIGNED NOT NULL DEFAULT 0;
+
+CREATE TABLE IF NOT EXISTS exp_log (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  ev VARCHAR(12) NOT NULL,
+  ref VARCHAR(40) NOT NULL,
+  exp INT NOT NULL,
+  day INT UNSIGNED NOT NULL,
+  void TINYINT NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_ev (user_id, ev, ref),
+  KEY idx_day (user_id, ev, day),
+  KEY idx_ref (ev, ref)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS point_log (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  delta INT NOT NULL,
+  bal INT UNSIGNED NOT NULL,
+  reason VARCHAR(12) NOT NULL,
+  note VARCHAR(100) NOT NULL DEFAULT '',
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_user (user_id, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sticker_packs (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(30) NOT NULL,
+  name_en VARCHAR(40) NOT NULL DEFAULT '',
+  price INT UNSIGNED NOT NULL DEFAULT 0,
+  preinstall TINYINT NOT NULL DEFAULT 0,
+  on_sale TINYINT NOT NULL DEFAULT 1,
+  sort INT NOT NULL DEFAULT 0,
+  cover INT UNSIGNED NOT NULL DEFAULT 0,
+  cnt INT UNSIGNED NOT NULL DEFAULT 0,
+  owners INT UNSIGNED NOT NULL DEFAULT 0,
+  deleted TINYINT NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_shop (deleted, on_sale, sort)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS stickers (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  pack_id INT UNSIGNED NOT NULL,
+  name VARCHAR(40) NOT NULL DEFAULT '',
+  sort INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY idx_pack (pack_id, sort)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS user_packs (
+  user_id INT UNSIGNED NOT NULL,
+  pack_id INT UNSIGNED NOT NULL,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (user_id, pack_id),
+  KEY idx_pack (pack_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

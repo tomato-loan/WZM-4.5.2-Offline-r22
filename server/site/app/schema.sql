@@ -1,0 +1,195 @@
+SET NAMES utf8mb4;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  account VARCHAR(32) NOT NULL,
+  email VARCHAR(120) NOT NULL,
+  pass_hash VARCHAR(255) NOT NULL,
+  nickname VARCHAR(48) NOT NULL,
+  avatar VARCHAR(160) NOT NULL DEFAULT '',
+  bio VARCHAR(200) NOT NULL DEFAULT '',
+  role ENUM('user','dev') NOT NULL DEFAULT 'user',
+  status TINYINT NOT NULL DEFAULT 0,
+  ban_reason VARCHAR(200) NOT NULL DEFAULT '',
+  device_id VARCHAR(64) NULL,
+  device_model VARCHAR(80) NOT NULL DEFAULT '',
+  reg_ip VARCHAR(45) NOT NULL DEFAULT '',
+  last_ip VARCHAR(45) NOT NULL DEFAULT '',
+  post_count INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  last_login_at INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_account (account),
+  UNIQUE KEY uk_email (email),
+  UNIQUE KEY uk_device (device_id),
+  KEY idx_reg_ip (reg_ip)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash CHAR(64) NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  created_at INT UNSIGNED NOT NULL,
+  expires_at INT UNSIGNED NOT NULL,
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  PRIMARY KEY (token_hash),
+  KEY idx_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS images (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  path VARCHAR(160) NOT NULL,
+  thumb VARCHAR(160) NOT NULL,
+  w SMALLINT UNSIGNED NOT NULL,
+  h SMALLINT UNSIGNED NOT NULL,
+  bytes INT UNSIGNED NOT NULL,
+  used TINYINT NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_user_time (user_id, created_at),
+  KEY idx_unused (used, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS posts (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  content TEXT NOT NULL,
+  images TEXT NOT NULL,
+  device_model VARCHAR(80) NOT NULL DEFAULT '',
+  like_count INT UNSIGNED NOT NULL DEFAULT 0,
+  comment_count INT UNSIGNED NOT NULL DEFAULT 0,
+  fav_count INT UNSIGNED NOT NULL DEFAULT 0,
+  view_count INT UNSIGNED NOT NULL DEFAULT 0,
+  apply_count INT UNSIGNED NOT NULL DEFAULT 0,
+  deleted TINYINT NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_feed (deleted, id),
+  KEY idx_user (user_id, deleted, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS comments (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  post_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  root_id INT UNSIGNED NOT NULL DEFAULT 0,
+  reply_to_id INT UNSIGNED NOT NULL DEFAULT 0,
+  reply_to_user INT UNSIGNED NOT NULL DEFAULT 0,
+  content TEXT NOT NULL,
+  image VARCHAR(400) NOT NULL DEFAULT '',
+  device_model VARCHAR(80) NOT NULL DEFAULT '',
+  like_count INT UNSIGNED NOT NULL DEFAULT 0,
+  reply_count INT UNSIGNED NOT NULL DEFAULT 0,
+  deleted TINYINT NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_post (post_id, root_id, deleted, id),
+  KEY idx_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS likes (
+  user_id INT UNSIGNED NOT NULL,
+  target_type TINYINT NOT NULL,
+  target_id INT UNSIGNED NOT NULL,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (user_id, target_type, target_id),
+  KEY idx_target (target_type, target_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS favorites (
+  user_id INT UNSIGNED NOT NULL,
+  post_id INT UNSIGNED NOT NULL,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (user_id, post_id),
+  KEY idx_post (post_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS letters (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  actor_id INT UNSIGNED NOT NULL,
+  type VARCHAR(16) NOT NULL,
+  post_id INT UNSIGNED NOT NULL DEFAULT 0,
+  comment_id INT UNSIGNED NOT NULL DEFAULT 0,
+  excerpt VARCHAR(140) NOT NULL DEFAULT '',
+  is_read TINYINT NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_user (user_id, id),
+  KEY idx_unread (user_id, is_read)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS notices (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  content TEXT NOT NULL,
+  published TINYINT NOT NULL DEFAULT 1,
+  created_at INT UNSIGNED NOT NULL,
+  updated_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_pub (published, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS email_codes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  email VARCHAR(120) NOT NULL,
+  purpose VARCHAR(12) NOT NULL,
+  code_hash CHAR(64) NOT NULL,
+  tries TINYINT NOT NULL DEFAULT 0,
+  used TINYINT NOT NULL DEFAULT 0,
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  created_at INT UNSIGNED NOT NULL,
+  expires_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_email (email, purpose, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS banned_devices (
+  device_id VARCHAR(64) NOT NULL,
+  reason VARCHAR(200) NOT NULL DEFAULT '',
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (device_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS settings (
+  k VARCHAR(48) NOT NULL,
+  v MEDIUMTEXT NOT NULL,
+  PRIMARY KEY (k)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  username VARCHAR(32) NOT NULL,
+  pass_hash VARCHAR(255) NOT NULL,
+  fail_count TINYINT NOT NULL DEFAULT 0,
+  locked_until INT UNSIGNED NOT NULL DEFAULT 0,
+  last_login_at INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_name (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  token_hash CHAR(64) NOT NULL,
+  admin_id INT UNSIGNED NOT NULL,
+  expires_at INT UNSIGNED NOT NULL,
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  PRIMARY KEY (token_hash)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS admin_log (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  admin_id INT UNSIGNED NOT NULL,
+  action VARCHAR(32) NOT NULL,
+  detail VARCHAR(300) NOT NULL DEFAULT '',
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS translations (
+  h CHAR(40) NOT NULL,
+  target VARCHAR(8) NOT NULL,
+  text MEDIUMTEXT NOT NULL,
+  created_at INT UNSIGNED NOT NULL,
+  PRIMARY KEY (h, target)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

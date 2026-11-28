@@ -1,0 +1,274 @@
+{
+"SM8850": [
+"骁龙 8 Elite Gen 5",
+"Snapdragon 8 Elite Gen 5"
+],
+"SM8750": [
+"骁龙 8 至尊版",
+"Snapdragon 8 Elite"
+],
+"SM8650": [
+"骁龙 8 Gen 3",
+"Snapdragon 8 Gen 3"
+],
+"SM8635": [
+"骁龙 8s Gen 3",
+"Snapdragon 8s Gen 3"
+],
+"SM8735": [
+"骁龙 8s Gen 4",
+"Snapdragon 8s Gen 4"
+],
+"SM8550": [
+"骁龙 8 Gen 2",
+"Snapdragon 8 Gen 2"
+],
+"SM8475": [
+"骁龙 8+ Gen 1",
+"Snapdragon 8+ Gen 1"
+],
+"SM8450": [
+"骁龙 8 Gen 1",
+"Snapdragon 8 Gen 1"
+],
+"SM8350": [
+"骁龙 888",
+"Snapdragon 888"
+],
+"SM8325": [
+"骁龙 778G+",
+"Snapdragon 778G+"
+],
+"SM8250": [
+"骁龙 865",
+"Snapdragon 865"
+],
+"SM8150": [
+"骁龙 855",
+"Snapdragon 855"
+],
+"SM7675": [
+"骁龙 7+ Gen 3",
+"Snapdragon 7+ Gen 3"
+],
+"SM7550": [
+"骁龙 7 Gen 3",
+"Snapdragon 7 Gen 3"
+],
+"SM7475": [
+"骁龙 7+ Gen 2",
+"Snapdragon 7+ Gen 2"
+],
+"SM7450": [
+"骁龙 7 Gen 1",
+"Snapdragon 7 Gen 1"
+],
+"SM7435": [
+"骁龙 7s Gen 2",
+"Snapdragon 7s Gen 2"
+],
+"SM7635": [
+"骁龙 7s Gen 3",
+"Snapdragon 7s Gen 3"
+],
+"SM7325": [
+"骁龙 778G",
+"Snapdragon 778G"
+],
+"SM7250": [
+"骁龙 765G",
+"Snapdragon 765G"
+],
+"SM7225": [
+"骁龙 750G",
+"Snapdragon 750G"
+],
+"SM7150": [
+"骁龙 730",
+"Snapdragon 730"
+],
+"SM6450": [
+"骁龙 6 Gen 1",
+"Snapdragon 6 Gen 1"
+],
+"SM6375": [
+"骁龙 695",
+"Snapdragon 695"
+],
+"SM6475": [
+"骁龙 6 Gen 3",
+"Snapdragon 6 Gen 3"
+],
+"SM4450": [
+"骁龙 4 Gen 2",
+"Snapdragon 4 Gen 2"
+],
+"SM4375": [
+"骁龙 4 Gen 1",
+"Snapdragon 4 Gen 1"
+],
+"MT6991": [
+"天玑 9400",
+"Dimensity 9400"
+],
+"MT6993": [
+"天玑 9500",
+"Dimensity 9500"
+],
+"MT6989": [
+"天玑 9300",
+"Dimensity 9300"
+],
+"MT6985": [
+"天玑 9200",
+"Dimensity 9200"
+],
+"MT6983": [
+"天玑 9000",
+"Dimensity 9000"
+],
+"MT6897": [
+"天玑 8300",
+"Dimensity 8300"
+],
+"MT6899": [
+"天玑 8400",
+"Dimensity 8400"
+],
+"MT6896": [
+"天玑 8200",
+"Dimensity 8200"
+],
+"MT6895": [
+"天玑 8100",
+"Dimensity 8100"
+],
+"MT6893": [
+"天玑 1200",
+"Dimensity 1200"
+],
+"MT6891": [
+"天玑 1100",
+"Dimensity 1100"
+],
+"MT6889": [
+"天玑 1000+",
+"Dimensity 1000+"
+],
+"MT6886": [
+"天玑 7200",
+"Dimensity 7200"
+],
+"MT6878": [
+"天玑 7300",
+"Dimensity 7300"
+],
+"MT6877": [
+"天玑 900",
+"Dimensity 900"
+],
+"MT6855": [
+"天玑 7050",
+"Dimensity 7050"
+],
+"MT6853": [
+"天玑 720",
+"Dimensity 720"
+],
+"MT6835": [
+"天玑 6100+",
+"Dimensity 6100+"
+],
+"MT6833": [
+"天玑 700",
+"Dimensity 700"
+],
+"MT6789": [
+"Helio G99",
+"Helio G99"
+],
+"MT6785": [
+"Helio G90T",
+"Helio G90T"
+],
+"MT6769": [
+"Helio G85",
+"Helio G85"
+],
+"TENSOR G2": [
+"Tensor G2",
+"Tensor G2"
+],
+"TENSOR G3": [
+"Tensor G3",
+"Tensor G3"
+],
+"TENSOR G4": [
+"Tensor G4",
+"Tensor G4"
+],
+"TENSOR G5": [
+"Tensor G5",
+"Tensor G5"
+],
+"GS201": [
+"Tensor G2",
+"Tensor G2"
+],
+"ZUMA": [
+"Tensor G3",
+"Tensor G3"
+],
+"ZUMAPRO": [
+"Tensor G4",
+"Tensor G4"
+],
+"S5E9945": [
+"Exynos 2400",
+"Exynos 2400"
+],
+"S5E9925": [
+"Exynos 2200",
+"Exynos 2200"
+],
+"S5E9935": [
+"Exynos 2300",
+"Exynos 2300"
+],
+"S5E8845": [
+"Exynos 1480",
+"Exynos 1480"
+],
+"S5E8835": [
+"Exynos 1380",
+"Exynos 1380"
+],
+"S5E8825": [
+"Exynos 1280",
+"Exynos 1280"
+],
+"KIRIN9000S": [
+"麒麟 9000S",
+"Kirin 9000S"
+],
+"KIRIN9010": [
+"麒麟 9010",
+"Kirin 9010"
+],
+"KIRIN9020": [
+"麒麟 9020",
+"Kirin 9020"
+],
+"KIRIN8000": [
+"麒麟 8000",
+"Kirin 8000"
+],
+"KIRIN9000": [
+"麒麟 9000",
+"Kirin 9000"
+],
+"KIRIN990": [
+"麒麟 990",
+"Kirin 990"
+]
+}
