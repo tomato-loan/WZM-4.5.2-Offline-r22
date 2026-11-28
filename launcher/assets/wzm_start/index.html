@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WZM</title>
+<link rel="stylesheet" href="start.css">
+</head>
+<body>
+<main class="app">
+
+  <section class="main">
+    <h1 id="title" class="title">检查脚本更新</h1>
+
+    <div class="track"><div id="bar" class="bar"></div></div>
+    <div class="meta">
+      <span id="timer" class="timer">00:00</span>
+      <span id="rate" class="rate"></span>
+    </div>
+    <p id="status" class="status"></p>
+
+    <div class="actions">
+      <button id="btnMain" class="btn btn-fill" disabled>进入大厅</button>
+      <button id="btnSide" class="btn btn-line hidden">导入数据包</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <ol id="steps" class="steps"></ol>
+  </aside>
+
+</main>
+<div id="toast" class="toast"></div>
+<script src="start.js"></script>
+</body>
+</html>
